@@ -1,4 +1,4 @@
-#include "NearestNeighborSolver.h"
+#include "NearestNeighbor.h"
 
 #include <vector>
 #include <iostream>
@@ -7,7 +7,7 @@
 
 using namespace std;
 
-bool NearestNeighborSolver::solve()
+bool NearestNeighbor::solve()
 {
 	vector<bool> visited(data.dimension);
 

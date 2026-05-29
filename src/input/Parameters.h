@@ -12,14 +12,15 @@ public:
 
     enum SolverType
     {
-        Random,
-        NearestNeighbor,
-        GRASP,
-        VariableNeighborhoodDecent,
+        RandomSolver,
+        NearestNeighborSolver,
+        GRASPSolver,
+        VariableNeighborhoodDecentSolver,
+        IteratedLocalSearchSolver,
     };
 
     std::string inputFile = "data/eil101.tsp";
-    SolverType solverType = VariableNeighborhoodDecent;
+    SolverType solverType = IteratedLocalSearchSolver;
 
 private:
     static bool help(const std::string& msg = "");

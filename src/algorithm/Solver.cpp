@@ -4,10 +4,11 @@
 
 #include "input/Parameters.h"
 
-#include "RandomSolver.h"
-#include "NearestNeighborSolver.h"
-#include "GraspSolver.h"
-#include "VNDSolver.h"
+#include "RandomSolution.h"
+#include "NearestNeighbor.h"
+#include "Grasp.h"
+#include "VariableNeighborhoodDescent.h"
+#include "IteratedLocalSearch.h"
 
 using namespace std;
 
@@ -16,10 +17,11 @@ bool Solver::solve()
 	AbstractSolver* solver = nullptr;
 	switch (params.solverType)
 	{
-	case Parameters::Random: solver = new RandomSolver(); break;
-	case Parameters::NearestNeighbor: solver = new NearestNeighborSolver(); break;
-	case Parameters::GRASP: solver = new GraspSolver(); break;
-	case Parameters::VariableNeighborhoodDecent: solver = new VNDSolver(); break;
+	case Parameters::RandomSolver: solver = new RandomSolution(); break;
+	case Parameters::NearestNeighborSolver: solver = new NearestNeighbor(); break;
+	case Parameters::GRASPSolver: solver = new GRASP(); break;
+	case Parameters::VariableNeighborhoodDecentSolver: solver = new VariableNeighborhoodDescent(); break;
+    case Parameters::IteratedLocalSearchSolver: solver = new IteratedLocalSearch(); break;
 	default: throw runtime_error("Unknown solver type");
 	}
 
